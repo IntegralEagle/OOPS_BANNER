@@ -1,25 +1,10 @@
+import java.util.HashMap;
+
 public class OOPS_BANNER {
 
-    static class CharacterPatternMap {
+    public static HashMap<Character, String[]> createPatterns() {
 
-        private char character;
-        private String[] pattern;
-
-        public CharacterPatternMap(char character, String[] pattern) {
-            this.character = character;
-            this.pattern = pattern;
-        }
-
-        public char getCharacter() {
-            return character;
-        }
-
-        public String[] getPattern() {
-            return pattern;
-        }
-    }
-
-    public static CharacterPatternMap[] createCharacterPatternMaps() {
+        HashMap<Character, String[]> map = new HashMap<>();
 
         String[] O = {
                 " *** ",
@@ -51,37 +36,27 @@ public class OOPS_BANNER {
                 "**** "
         };
 
-        return new CharacterPatternMap[] {
-                new CharacterPatternMap('O', O),
-                new CharacterPatternMap('P', P),
-                new CharacterPatternMap('S', S)
-        };
+        map.put('O', O);
+        map.put('P', P);
+        map.put('S', S);
+
+        return map;
     }
 
-    public static String[] getPatternForChar(char ch, CharacterPatternMap[] maps) {
-
-        for (CharacterPatternMap map : maps) {
-            if (map.getCharacter() == ch) {
-                return map.getPattern();
-            }
-        }
-        return null;
-    }
-
-    public static void printMessage(String message, CharacterPatternMap[] maps) {
+    public static void printBanner(String message, HashMap<Character, String[]> map) {
 
         int height = 7;
 
-        for (int row = 0; row < height; row++) {
+        for (int i = 0; i < height; i++) {
 
             StringBuilder line = new StringBuilder();
 
             for (char ch : message.toCharArray()) {
 
-                String[] pattern = getPatternForChar(ch, maps);
+                String[] pattern = map.get(ch);
 
                 if (pattern != null) {
-                    line.append(pattern[row]).append("   ");
+                    line.append(pattern[i]).append("   ");
                 }
             }
 
@@ -91,8 +66,8 @@ public class OOPS_BANNER {
 
     public static void main(String[] args) {
 
-        CharacterPatternMap[] charMaps = createCharacterPatternMaps();
+        HashMap<Character, String[]> patterns = createPatterns();
         String message = "OOPS";
-        printMessage(message, charMaps);
+        printBanner(message, patterns);
     }
 }
